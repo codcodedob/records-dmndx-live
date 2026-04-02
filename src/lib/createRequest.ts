@@ -1,17 +1,16 @@
+import { db } from "@/lib/firebase"
+import { collection, addDoc, serverTimestamp } from "firebase/firestore"
 
-import { db } from "./firebase";
-import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+type Product = {
+  name?: string
+  artists?: string[]
+}
 
-export async function createRequest(product) {
+export async function createRequest(product: Product) {
   await addDoc(collection(db, "inventoryRequests"), {
-    productName: product.name,
-    artist: product.artists?.[0],
-
-    type: "PHYSICAL",
-    isAlbum: true,
-
+    productName: product?.name || null,
+    artist: product?.artists?.[0] || null,
     status: "pending",
-
-    createdAt: serverTimestamp()
-  });
+    createdAt: serverTimestamp(),
+  })
 }
